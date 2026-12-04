@@ -1,17 +1,17 @@
 """Reversing letters in words of text according to special rules."""
 
+from itertools import groupby
+
 
 def _reverse_word(word: str) -> str:
     """Reverse the letters of one word according to the problem rules."""
     letters = []
-    for char in word:
-        if char.isalpha():
-            letters.append(char)
-
     non_letters = []
-    for char in word:
-        if not char.isalpha():
-            non_letters.append(char)
+    for is_letter, group in groupby(word, key=str.isalpha):
+        if is_letter:
+            letters.extend(group)
+        else:
+            non_letters.extend(group)
 
     if non_letters and non_letters[0] == "0":
         non_letters.insert(0, "0")
