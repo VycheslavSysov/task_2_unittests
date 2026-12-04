@@ -1,7 +1,8 @@
 # task_2_unittests
 
 Unit tests for the "tricky reverse" function from the previous task, written
-with the standard `unittest` library and measured with `coverage`.
+with the standard `unittest` library plus `unittest-parametrize`, and measured
+with `coverage`.
 
 ## What the function does
 
@@ -20,6 +21,9 @@ The word length is preserved, so the last non-letter character falls out.
 
 ### Non-string input
 
+If the argument is not a string, the function raises `TypeError` with a clear
+message instead of failing somewhere inside:
+
 ```python
 from trickyreverse import get_tricky_revers
 
@@ -34,7 +38,7 @@ task_2_unittests/
 ├── .flake8                # linter settings (max-line-length = 88)
 ├── .gitignore
 ├── README.md
-├── requirements-dev.txt   # dev tools: coverage, flake8, black
+├── requirements-dev.txt   # dev tools: coverage, flake8, black, unittest-parametrize
 ├── trickyreverse/
 │   ├── __init__.py        # re-exports get_tricky_revers
 │   └── trickyreverse.py   # implementation
@@ -78,13 +82,16 @@ pattern, so `-p` is required):
 python -m unittest discover -s tests -p "*tests.py"
 ```
 
-The test suite contains two tests:
+The test class defines two parametrized tests (via `unittest-parametrize`).
+Each parameter set runs as a separate test with a readable id, so the run
+reports 16 tests:
 
-- `test_typical_input` checks typical string input. It is parametrized with
-  `subTest`, so every case is reported separately: the examples from the task
-  plus edge cases (only non-letters, a single leading zero, double spaces).
+- `test_typical_input` checks typical string input: the examples from the
+  task plus edge cases (only non-letters, a single leading zero, double
+  spaces). Example id: `test_typical_input_leading_zero_doubled`.
 - `test_non_string_input` checks atypical input (`None`, numbers, `bool`,
   `list`, `tuple`, `dict`, `bytes`) and expects `TypeError` for each value.
+  Example id: `test_non_string_input_bytes`.
 
 ## Coverage
 
@@ -99,9 +106,9 @@ Current result:
 Name                             Stmts   Miss  Cover   Missing
 --------------------------------------------------------------
 trickyreverse/__init__.py            2      0   100%
-trickyreverse/trickyreverse.py      30      0   100%
+trickyreverse/trickyreverse.py      29      0   100%
 --------------------------------------------------------------
-TOTAL                               32      0   100%
+TOTAL                               31      0   100%
 ```
 
 The requirement is more than 90%. For a line-by-line HTML report:
@@ -119,3 +126,4 @@ The code follows PEP 8. flake8 is configured to the black line length
 black trickyreverse tests
 flake8 trickyreverse tests
 ```
+
